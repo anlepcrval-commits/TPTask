@@ -15,7 +15,10 @@ namespace Task
             Console.WriteLine("1. Уровень 1 — Базовый (задания 1–15)");
             Console.WriteLine("2. Уровень 2 — Средний (задания 16–35)");
             Console.WriteLine("3. Уровень 3 — Продвинутый (задания 36–50)");
-            Console.WriteLine("4. Выход" + Environment.NewLine);
+            Console.WriteLine("5. Запустить проект");
+            Console.WriteLine("4. БД");
+
+            Console.WriteLine("6. Выход" + Environment.NewLine);
             Console.WriteLine("Выберите уровень: ");
             LevelMenu();
         }
@@ -24,7 +27,7 @@ namespace Task
             int o = Convert.ToInt32(Console.ReadLine());
             switch (o)
             {
-                case (4):
+                case (6):
                     Console.WriteLine(Environment.NewLine);
                     break;
                 case 1: BaseLvl();
@@ -35,6 +38,12 @@ namespace Task
                 case 3:
                     Advlvl();
                     break;
+                case 5:
+                    DeadLinetracker Project = new DeadLinetracker();
+                    Project.Run(); ;break;
+                    case 4; SQLLevel(); ,break; 
+                   /* var Track = Project.GetAll();
+                    foreach ( var item in Track) { Console.WriteLine(item); }; break; */
 
 
             }
@@ -58,6 +67,9 @@ namespace Task
             Console.WriteLine("Задание 14. Возраст по дате рождения");
             Console.WriteLine("Задание 15. Git: репозиторий → ветка → merge → разрешение конфликта" + Environment.NewLine);
             Console.WriteLine("Выберите задание: ");
+            int a = Convert.ToInt32(Console.ReadLine());
+            Task1 program = new Task1();
+            program.Swith(a);
         }
         public void AverageLevel()
         {
@@ -82,6 +94,9 @@ namespace Task
             Console.WriteLine("Задание 33. LINQ: сотрудники (top-3, avg по отделу, фильтр)");
             Console.WriteLine("Задание 34. LINQ: группировка слов по первой букве" + Environment.NewLine);
             Console.WriteLine("Выберите задание: ");
+            int a = Convert.ToInt32(Console.ReadLine());
+            Avg program = new Avg();
+            program.Swith(a);
         }
         public void Advlvl()
         {
@@ -102,6 +117,17 @@ namespace Task
             int a = Convert.ToInt32(Console.ReadLine());
             Advv program = new Advv();
             program.Swith(a);
+        }
+        public void SQLLevel()
+        {
+            Console.Clear();
+            Console.WriteLine("Задание 28 — C# + SQL: подключение и SELECT\r\nC#");
+            Console.WriteLine("Задание 29 — C# + SQL: параметризованный INSERT");
+            Console.WriteLine("Задание  30 — C# + SQL: мини-отчёт по отделам\r\nC#");
+
+            int a = Convert.ToInt32(Console.ReadLine());
+            SQL prog = new SQL();
+            prog.Swith(a);
         }
     }
 }
