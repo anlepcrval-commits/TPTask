@@ -41,7 +41,7 @@ namespace Task
                 case 5:
                     DeadLinetracker Project = new DeadLinetracker();
                     Project.Run(); ;break;
-                    case 4; SQLLevel(); ,break; 
+                case 4: SQLLevel(); break; 
                    /* var Track = Project.GetAll();
                     foreach ( var item in Track) { Console.WriteLine(item); }; break; */
 
